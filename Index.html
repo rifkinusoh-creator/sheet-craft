@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheetCraft — Google Sheets Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f2;
+  --white: #ffffff;
+  --ink: #1c1917;
+  --mid: #78716c;
+  --light: #e7e5e0;
+  --accent: #2d6a4f;
+  --accent-pale: #d8ece3;
+  --line-green: #06c755;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Kanit', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(247,245,242,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--light);
+}
+.logo {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 300; font-size: 1.5rem;
+  letter-spacing: 0.06em; color: var(--ink);
+}
+.logo span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 2rem; }
+.nav-link {
+  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--mid); text-decoration: none; font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--ink); }
+.nav-line-btn {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--line-green); color: #fff;
+  border: none; padding: 0.55rem 1.2rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.78rem;
+  font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: opacity 0.2s;
+}
+.nav-line-btn:hover { opacity: 0.85; }
+.line-icon { width: 16px; height: 16px; fill: #fff; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+}
+.hero-kicker {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); font-weight: 400;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+}
+.hero-kicker::before, .hero-kicker::after {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--accent);
+}
+.hero-title {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 200; font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.06; letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 1.5rem;
+}
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 0.95rem; color: var(--mid); line-height: 1.8;
+  max-width: 46ch; margin: 0 auto 2.5rem;
+}
+.hero-cta { display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--ink); color: var(--bg);
+  border: none; padding: 0.85rem 2rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.8rem;
+  font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--accent); }
+.btn-outline {
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--light); padding: 0.85rem 2rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.8rem;
+  font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: border-color 0.2s;
+}
+.btn-outline:hover { border-color: var(--ink); }
+.hero-counts {
+  display: flex; gap: 3rem; justify-content: center;
+  margin-top: 4rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--light);
+}
+.count-item { text-align: center; }
+.count-num {
+  font-family: 'Kanit', sans-serif;
+  font-size: 2.2rem; font-weight: 300; color: var(--ink); display: block;
+}
+.count-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+
+/* ─── SECTION WRAPPER ─── */
+.section { padding: 6rem 3rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-head { margin-bottom: 3.5rem; }
+.section-kicker {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-kicker::before { content: ''; width: 18px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 200; line-height: 1.15; letter-spacing: -0.01em;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ─── TEMPLATE GRID ─── */
+.templates-bg { background: var(--white); }
+.tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--light);
+  border: 1px solid var(--light);
+}
+.tpl-card {
+  background: var(--white);
+  padding: 2rem 2rem 1.75rem;
+  transition: background 0.2s;
+  cursor: default;
+}
+.tpl-card:hover { background: #fafaf9; }
+.tpl-thumb {
+  width: 100%; aspect-ratio: 4/3;
+  background: var(--bg);
+  border: 1px solid var(--light);
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+  display: flex; align-items: stretch;
+  position: relative;
+}
+
+/* mini sheet inside thumb */
+.mini-sheet-wrap {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  font-size: 0.52rem; font-family: 'Kanit', sans-serif;
+}
+.ms-toolbar {
+  background: #f1f3f4; padding: 4px 8px;
+  display: flex; align-items: center; gap: 4px;
+  border-bottom: 1px solid #e0e0e0; flex-shrink: 0;
+}
+.ms-dot { width: 7px; height: 7px; border-radius: 50%; }
+.ms-table { flex: 1; display: grid; overflow: hidden; }
+.ms-row { display: contents; }
+.ms-cell {
+  padding: 2px 4px; border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0; white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center;
+}
+.ms-cell.head { background: #e8f0fe; color: #1a73e8; font-weight: 600; }
+.ms-cell.g { color: #137333; }
+.ms-cell.r { color: #c5221f; }
+.ms-cell.hi { background: #fef9e7; font-weight: 600; }
+.ms-cell.rn { background: #f8f9fa; color: #aaa; justify-content: center; }
+.ms-chart {
+  display: flex; align-items: flex-end; gap: 2px;
+  padding: 4px 6px 3px; background: #fff; border-top: 1px solid #f0f0f0;
+  flex-shrink: 0; height: 28px;
+}
+.ms-bar { flex: 1; border-radius: 1px 1px 0 0; }
+
+.tpl-tag {
+  font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.35rem; font-weight: 400;
+}
+.tpl-name {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.25rem; font-weight: 400; margin-bottom: 0.5rem; line-height: 1.3;
+}
+.tpl-desc { font-size: 0.8rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.2rem; }
+.tpl-footer { display: flex; align-items: center; justify-content: space-between; }
+.tpl-price {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.5rem; font-weight: 300; color: var(--ink);
+}
+.tpl-price sup { font-size: 0.8rem; vertical-align: super; }
+.badge {
+  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.2rem 0.55rem;
+}
+.badge-hot { background: #fef3c7; color: #92400e; }
+.badge-new { background: var(--accent-pale); color: var(--accent); }
+.tpl-order-btn {
+  background: transparent; border: 1px solid var(--light);
+  color: var(--mid); padding: 0.4rem 0.9rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.tpl-order-btn:hover {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* ─── HOW IT WORKS ─── */
+.how-bg { background: var(--bg); }
+.steps {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; border: 1px solid var(--light);
+  background: var(--light); margin-top: 3rem;
+}
+.step {
+  background: var(--bg); padding: 2.5rem 2rem;
+}
+.step-num {
+  font-family: 'Kanit', sans-serif;
+  font-size: 3.5rem; font-weight: 300; color: var(--light);
+  line-height: 1; margin-bottom: 0.75rem;
+}
+.step-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; }
+.step-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.7; }
+
+/* ─── ORDER / LINE SECTION ─── */
+.order-bg { background: var(--ink); color: #f7f5f2; }
+.order-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.order-text .section-kicker { color: #a8d5be; }
+.order-text .section-kicker::before { background: #a8d5be; }
+.order-text .section-title { color: #f7f5f2; }
+.order-text .section-title em { color: #a8d5be; }
+.order-sub { font-size: 0.88rem; color: #a8a29e; line-height: 1.8; margin: 1rem 0 2rem; max-width: 38ch; }
+.order-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+.line-big-btn {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: var(--line-green); color: #fff;
+  border: none; padding: 1rem 1.8rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.85rem;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; transition: opacity 0.2s;
+  width: fit-content;
+}
+.line-big-btn:hover { opacity: 0.88; }
+.line-big-icon { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+.order-note { font-size: 0.75rem; color: #78716c; }
+
+/* QR panel */
+.qr-panel {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.25rem;
+}
+.qr-box {
+  width: 200px; height: 200px;
+  background: #fff; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+/* Placeholder QR pattern */
+.qr-placeholder {
+  width: 160px; height: 160px;
+  display: grid; grid-template-columns: repeat(7,1fr); gap: 2px;
+}
+.qr-px { border-radius: 1px; }
+.qr-label {
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #78716c; text-align: center;
+}
+.qr-id {
+  font-size: 0.82rem; color: #a8d5be; font-weight: 500; letter-spacing: 0.05em;
+}
+
+/* ─── GUARANTEE ─── */
+.guarantee-bg { background: var(--white); }
+.guarantee-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--light);
+  border: 1px solid var(--light);
+}
+.g-item { background: var(--white); padding: 2rem 1.75rem; }
+.g-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.g-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; }
+.g-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.7; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg); border-top: 1px solid var(--light);
+  padding: 2.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.2rem; letter-spacing: 0.06em;
+}
+.footer-logo span { color: var(--accent); }
+.footer-note { font-size: 0.75rem; color: var(--mid); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(28,25,23,0.5);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); width: min(480px, 92vw);
+  padding: 2.5rem; position: relative;
+  transform: translateY(16px);
+  transition: transform 0.25s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  background: none; border: none; font-size: 1.2rem;
+  color: var(--mid); cursor: pointer;
+}
+.modal-kicker {
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.5rem;
+}
+.modal-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.6rem; font-weight: 400; margin-bottom: 0.4rem;
+}
+.modal-template-name {
+  font-size: 1rem; color: var(--mid); margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem; border-bottom: 1px solid var(--light);
+}
+.modal-steps { margin-bottom: 1.75rem; }
+.modal-step {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.modal-step-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent-pale); color: var(--accent);
+  font-size: 0.72rem; font-weight: 500;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.modal-step-text { font-size: 0.83rem; color: var(--mid); line-height: 1.6; padding-top: 2px; }
+.modal-step-text strong { color: var(--ink); font-weight: 500; }
+.modal-line-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  background: var(--line-green); color: #fff;
+  border: none; padding: 1rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.85rem;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; width: 100%;
+  transition: opacity 0.2s;
+}
+.modal-line-btn:hover { opacity: 0.88; }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-link { display: none; }
+  .section { padding: 4rem 1.5rem; }
+  .tpl-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .order-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .qr-panel { flex-direction: row; justify-content: center; align-items: center; }
+  .guarantee-grid { grid-template-columns: 1fr 1fr; }
+  footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+}
+@media (max-width: 600px) {
+  .tpl-grid { grid-template-columns: 1fr; }
+  .guarantee-grid { grid-template-columns: 1fr; }
+  .hero-counts { gap: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sheet<span>Craft</span></div>
+  <div class="nav-right">
+    <a href="#templates" class="nav-link">Templates</a>
+    <a href="#how" class="nav-link">วิธีสั่ง</a>
+    <a href="https://line.me/R/ti/p/@084kzavl" target="_blank" class="nav-line-btn">
+      <svg class="line-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      สั่งซื้อ LINE
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kicker">Google Sheets Templates</div>
+  <h1 class="hero-title">
+    Templates ที่ทำให้<br>ธุรกิจของคุณ<br><em>ขับเคลื่อนด้วยข้อมูล</em>
+  </h1>
+  <p class="hero-sub">
+    รวม Template Google Sheets คุณภาพสูง พร้อมใช้งานได้ทันที<br>
+    สนใจ Template ไหน ติดต่อสั่งซื้อผ่าน LINE ได้เลย
+  </p>
+  <div class="hero-cta">
+    <a href="#templates" class="btn-primary">ดู Templates ทั้งหมด</a>
+    <a href="#order" class="btn-outline">วิธีสั่งซื้อ</a>
+  </div>
+  <div class="hero-counts reveal">
+    <div class="count-item">
+      <span class="count-num">10+</span>
+      <span class="count-label">Templates</span>
+    </div>
+    <div class="count-item">
+      <span class="count-num">พร้อมใช้</span>
+      <span class="count-label">ทันที</span>
+    </div>
+    <div class="count-item">
+      <span class="count-num">LINE</span>
+      <span class="count-label">Support ภาษาไทย</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="section templates-bg" id="templates">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-kicker">Templates</div>
+      <h2 class="section-title">เลือก Template<br><em>ที่ใช่สำหรับคุณ</em></h2>
+    </div>
+    <div class="tpl-grid reveal">
+
+      <!-- 1 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">หมวด</div><div class="ms-cell head">งบ</div><div class="ms-cell head">จริง</div><div class="ms-cell head">%</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">รายได้</div><div class="ms-cell">80K</div><div class="ms-cell g">88K</div><div class="ms-cell g">110%</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">ต้นทุน</div><div class="ms-cell">30K</div><div class="ms-cell r">35K</div><div class="ms-cell r">116%</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">ค่าใช้จ่าย</div><div class="ms-cell">15K</div><div class="ms-cell g">13K</div><div class="ms-cell g">87%</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell hi">กำไร</div><div class="ms-cell hi">35K</div><div class="ms-cell hi g">40K</div><div class="ms-cell hi g">114%</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell">% กำไร</div><div class="ms-cell">43%</div><div class="ms-cell g">45%</div><div class="ms-cell g">↑</div>
+            </div>
+            <div class="ms-chart">
+              <div class="ms-bar" style="height:55%;background:#66bb6a"></div>
+              <div class="ms-bar" style="height:80%;background:#66bb6a"></div>
+              <div class="ms-bar" style="height:65%;background:#42a5f5"></div>
+              <div class="ms-bar" style="height:95%;background:#42a5f5"></div>
+              <div class="ms-bar" style="height:70%;background:#ef9a9a"></div>
+              <div class="ms-bar" style="height:50%;background:#ef9a9a"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">การเงิน</div>
+        <div class="tpl-name">Budget Tracker Pro</div>
+        <div class="tpl-desc">ติดตามงบประมาณ รายรับ-รายจ่าย พร้อม Dashboard และกราฟอัตโนมัติ</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="badge badge-hot" style="margin-bottom:4px">ยอดนิยม</div>
+            <div class="tpl-price"><sup>฿</sup>290</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('Budget Tracker Pro')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">ชื่อ</div><div class="ms-cell head">ตำแหน่ง</div><div class="ms-cell head">เงินเดือน</div><div class="ms-cell head">วันลา</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">สมชาย</div><div class="ms-cell">PM</div><div class="ms-cell g">45,000</div><div class="ms-cell">8</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">สมหญิง</div><div class="ms-cell">Dev</div><div class="ms-cell g">42,000</div><div class="ms-cell">5</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">สมศรี</div><div class="ms-cell">HR</div><div class="ms-cell g">38,000</div><div class="ms-cell r">12</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell">สมพงษ์</div><div class="ms-cell">Sale</div><div class="ms-cell g">36,000</div><div class="ms-cell">3</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi">รวม</div><div class="ms-cell hi">4 คน</div><div class="ms-cell hi">161,000</div><div class="ms-cell hi">28</div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">HR</div>
+        <div class="tpl-name">HR Management Suite</div>
+        <div class="tpl-desc">จัดการพนักงาน เงินเดือน วันลา และการประเมินผลครบในไฟล์เดียว</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="badge badge-new" style="margin-bottom:4px">ใหม่</div>
+            <div class="tpl-price"><sup>฿</sup>490</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('HR Management Suite')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">สินค้า</div><div class="ms-cell head">คงเหลือ</div><div class="ms-cell head">ราคา</div><div class="ms-cell head">มูลค่า</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">A001</div><div class="ms-cell g">250</div><div class="ms-cell">120</div><div class="ms-cell">30,000</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">A002</div><div class="ms-cell r">12 ⚠</div><div class="ms-cell">450</div><div class="ms-cell">5,400</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">A003</div><div class="ms-cell g">180</div><div class="ms-cell">89</div><div class="ms-cell">16,020</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell">A004</div><div class="ms-cell r">8 ⚠</div><div class="ms-cell">320</div><div class="ms-cell">2,560</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi">รวม</div><div class="ms-cell hi">450</div><div class="ms-cell hi">—</div><div class="ms-cell hi">53,980</div>
+            </div>
+            <div class="ms-chart">
+              <div class="ms-bar" style="height:100%;background:#66bb6a"></div>
+              <div class="ms-bar" style="height:20%;background:#ef9a9a"></div>
+              <div class="ms-bar" style="height:72%;background:#66bb6a"></div>
+              <div class="ms-bar" style="height:14%;background:#ef9a9a"></div>
+              <div class="ms-bar" style="height:85%;background:#66bb6a"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">คลังสินค้า</div>
+        <div class="tpl-name">Inventory Master</div>
+        <div class="tpl-desc">ระบบคลังสินค้า แจ้งเตือนสินค้าใกล้หมด คำนวณมูลค่าสต็อกอัตโนมัติ</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="tpl-price"><sup>฿</sup>390</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('Inventory Master')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">Task</div><div class="ms-cell head">ผู้รับผิด</div><div class="ms-cell head">กำหนด</div><div class="ms-cell head">สถานะ</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">Design</div><div class="ms-cell">นภา</div><div class="ms-cell">1 มิ.ย.</div><div class="ms-cell g">✓ Done</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">Dev API</div><div class="ms-cell">พิชัย</div><div class="ms-cell">15 มิ.ย.</div><div class="ms-cell" style="color:#1a73e8">⏳ WIP</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">Testing</div><div class="ms-cell">วรรณ</div><div class="ms-cell">20 มิ.ย.</div><div class="ms-cell r">● Todo</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell">Deploy</div><div class="ms-cell">ทีม</div><div class="ms-cell">30 มิ.ย.</div><div class="ms-cell r">● Todo</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi">Progress</div><div class="ms-cell hi" colspan="3">██░░░░ 25%</div><div class="ms-cell hi"></div><div class="ms-cell hi"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">Project Management</div>
+        <div class="tpl-name">Project Planner Deluxe</div>
+        <div class="tpl-desc">Gantt Chart, Task Tracker, Team Workload พร้อมระบบติดตามความคืบหน้า</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="badge badge-hot" style="margin-bottom:4px">ยอดนิยม</div>
+            <div class="tpl-price"><sup>฿</sup>590</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('Project Planner Deluxe')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">เดือน</div><div class="ms-cell head">รายรับ</div><div class="ms-cell head">รายจ่าย</div><div class="ms-cell head">ออม</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">ม.ค.</div><div class="ms-cell g">35,000</div><div class="ms-cell r">22,000</div><div class="ms-cell g">13,000</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">ก.พ.</div><div class="ms-cell g">35,000</div><div class="ms-cell r">19,500</div><div class="ms-cell g">15,500</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">มี.ค.</div><div class="ms-cell g">38,000</div><div class="ms-cell r">21,000</div><div class="ms-cell g">17,000</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell">เม.ย.</div><div class="ms-cell g">38,000</div><div class="ms-cell r">24,000</div><div class="ms-cell g">14,000</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi">รวม</div><div class="ms-cell hi">146,000</div><div class="ms-cell hi">86,500</div><div class="ms-cell hi g">59,500</div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">ส่วนตัว</div>
+        <div class="tpl-name">Personal Finance Planner</div>
+        <div class="tpl-desc">วางแผนการเงินส่วนตัว เป้าหมายออมเงิน ติดตามค่าใช้จ่ายรายวัน</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="tpl-price"><sup>฿</sup>199</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('Personal Finance Planner')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">ช่อง</div><div class="ms-cell head">Reach</div><div class="ms-cell head">Lead</div><div class="ms-cell head">ROI</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">FB Ads</div><div class="ms-cell">12,000</div><div class="ms-cell g">340</div><div class="ms-cell g">320%</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">Google</div><div class="ms-cell">8,500</div><div class="ms-cell g">210</div><div class="ms-cell g">280%</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">IG</div><div class="ms-cell">6,200</div><div class="ms-cell r">89</div><div class="ms-cell r">120%</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell">TikTok</div><div class="ms-cell">15,000</div><div class="ms-cell g">420</div><div class="ms-cell g">380%</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi">รวม</div><div class="ms-cell hi">41,700</div><div class="ms-cell hi">1,059</div><div class="ms-cell hi">275%</div>
+            </div>
+            <div class="ms-chart">
+              <div class="ms-bar" style="height:84%;background:#42a5f5"></div>
+              <div class="ms-bar" style="height:74%;background:#42a5f5"></div>
+              <div class="ms-bar" style="height:32%;background:#ef9a9a"></div>
+              <div class="ms-bar" style="height:100%;background:#42a5f5"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">Marketing</div>
+        <div class="tpl-name">Marketing ROI Tracker</div>
+        <div class="tpl-desc">วัดผล Digital Marketing ทุกช่องทาง เปรียบเทียบ ROI และ CPA อัตโนมัติ</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="badge badge-new" style="margin-bottom:4px">ใหม่</div>
+            <div class="tpl-price"><sup>฿</sup>450</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('Marketing ROI Tracker')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">ลูกค้า</div><div class="ms-cell head">ติดต่อล่าสุด</div><div class="ms-cell head">มูลค่า</div><div class="ms-cell head">สถานะ</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">บ.ABC</div><div class="ms-cell">1 มิ.ย.</div><div class="ms-cell">150,000</div><div class="ms-cell g">ปิดแล้ว</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">บ.XYZ</div><div class="ms-cell">3 มิ.ย.</div><div class="ms-cell">85,000</div><div class="ms-cell" style="color:#1a73e8">เจรจา</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">คุณนิด</div><div class="ms-cell">5 มิ.ย.</div><div class="ms-cell">42,000</div><div class="ms-cell r">ติดตาม</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell">บ.DEF</div><div class="ms-cell">7 มิ.ย.</div><div class="ms-cell">200,000</div><div class="ms-cell" style="color:#1a73e8">เสนอราคา</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi">Pipeline</div><div class="ms-cell hi">4 ราย</div><div class="ms-cell hi">477,000</div><div class="ms-cell hi"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">Sales</div>
+        <div class="tpl-name">CRM & Sales Pipeline</div>
+        <div class="tpl-desc">ติดตาม Lead บริหาร Pipeline ดู Forecast รายได้ พร้อม Follow-up reminder</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="tpl-price"><sup>฿</sup>490</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('CRM & Sales Pipeline')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="tpl-card">
+        <div class="tpl-thumb">
+          <div class="mini-sheet-wrap">
+            <div class="ms-toolbar">
+              <div class="ms-dot" style="background:#ff6059"></div>
+              <div class="ms-dot" style="background:#febc2e"></div>
+              <div class="ms-dot" style="background:#2ac840"></div>
+            </div>
+            <div class="ms-table" style="grid-template-columns:28px repeat(4,1fr); grid-template-rows:repeat(6,1fr)">
+              <div class="ms-cell rn"></div><div class="ms-cell head">รายการ</div><div class="ms-cell head">จำนวน</div><div class="ms-cell head">ราคา/หน่วย</div><div class="ms-cell head">รวม</div>
+              <div class="ms-cell rn">2</div><div class="ms-cell">บริการออกแบบ</div><div class="ms-cell">1</div><div class="ms-cell">15,000</div><div class="ms-cell">15,000</div>
+              <div class="ms-cell rn">3</div><div class="ms-cell">พัฒนาเว็บ</div><div class="ms-cell">1</div><div class="ms-cell">45,000</div><div class="ms-cell">45,000</div>
+              <div class="ms-cell rn">4</div><div class="ms-cell">Hosting/ปี</div><div class="ms-cell">1</div><div class="ms-cell">3,600</div><div class="ms-cell">3,600</div>
+              <div class="ms-cell rn">5</div><div class="ms-cell"></div><div class="ms-cell"></div><div class="ms-cell">VAT 7%</div><div class="ms-cell">4,452</div>
+              <div class="ms-cell rn">6</div><div class="ms-cell hi"></div><div class="ms-cell hi"></div><div class="ms-cell hi">รวมทั้งสิ้น</div><div class="ms-cell hi g">68,052</div>
+            </div>
+          </div>
+        </div>
+        <div class="tpl-tag">บัญชี</div>
+        <div class="tpl-name">Invoice & Quotation</div>
+        <div class="tpl-desc">ออกใบเสนอราคา ใบแจ้งหนี้ คำนวณ VAT อัตโนมัติ พร้อมพิมพ์ได้ทันที</div>
+        <div class="tpl-footer">
+          <div>
+            <div class="badge badge-hot" style="margin-bottom:4px">ยอดนิยม</div>
+            <div class="tpl-price"><sup>฿</sup>350</div>
+          </div>
+          <button class="tpl-order-btn" onclick="openModal('Invoice & Quotation')">สนใจ →</button>
+        </div>
+      </div>
+
+      <!-- 9 — placeholder for more -->
+      <div class="tpl-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:320px;border:1px dashed var(--light);background:transparent">
+        <div style="font-size:2rem;margin-bottom:1rem;opacity:0.3">+</div>
+        <div class="tpl-name" style="opacity:0.4;font-size:1rem">เพิ่ม Template ใหม่</div>
+        <div class="tpl-desc" style="font-size:0.75rem;margin-top:0.4rem">เร็วๆ นี้</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg" id="how">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-kicker">วิธีสั่งซื้อ</div>
+      <h2 class="section-title">ง่าย ๆ <em>3 ขั้นตอน</em></h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">เลือก Template ที่สนใจ</div>
+        <div class="step-desc">เลือก Template ที่ต้องการจากหน้านี้ แล้วกดปุ่ม "สนใจ" หรือติดต่อผ่าน LINE OA ได้โดยตรง</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">แจ้งชื่อ Template ทาง LINE</div>
+        <div class="step-desc">แอด LINE OA แล้วบอกชื่อ Template ที่ต้องการ ทีมงานจะส่งข้อมูลการชำระเงินให้ทันที</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">รับ Link Google Sheet</div>
+        <div class="step-desc">หลังชำระเงิน จะได้รับ Link ภายใน 5 นาที Copy ไป Drive แล้วเริ่มใช้งานได้เลย</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER / LINE -->
+<section class="section order-bg" id="order">
+  <div class="order-inner">
+    <div class="order-text reveal">
+      <div class="section-kicker">ติดต่อสั่งซื้อ</div>
+      <h2 class="section-title">สั่งซื้อผ่าน<br><em>LINE OA</em></h2>
+      <p class="order-sub">
+        แอดไลน์หรือสแกน QR Code เพื่อติดต่อทีมงาน 
+        ตอบทุกวัน 9:00–21:00 น. ภาษาไทยล้วน
+      </p>
+      <div class="order-actions">
+        <a href="https://line.me/R/ti/p/@084kzavl" target="_blank" class="line-big-btn">
+          <svg class="line-big-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          แอด LINE OA — @084kzavl
+        </a>
+        <p class="order-note">หรือค้นหา @084kzavl ใน LINE แอป</p>
+      </div>
+    </div>
+    <div class="qr-panel reveal">
+      <div class="qr-box">
+        <!-- QR Placeholder — แทนที่ด้วย QR จริงของคุณ -->
+        <div style="text-align:center;padding:1rem">
+          <div style="width:140px;height:140px;border:2px solid #e0e0e0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;margin:0 auto">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#ccc"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            <span style="font-size:0.62rem;color:#bbb;font-family:'Jost',sans-serif">วาง QR Code<br>LINE OA ที่นี่</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div class="qr-label">สแกนเพื่อแอด LINE</div>
+        <div class="qr-id">@084kzavl</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section guarantee-bg">
+  <div class="section-inner">
+    <div class="guarantee-grid reveal">
+      <div class="g-item">
+        <div class="g-icon">⚡</div>
+        <div class="g-title">ได้รับภายใน 5 นาที</div>
+        <div class="g-desc">หลังชำระเงิน ทีมงานส่ง Link Google Sheet ให้ทาง LINE ทันที</div>
+      </div>
+      <div class="g-item">
+        <div class="g-icon">🔓</div>
+        <div class="g-title">แก้ไขได้ 100%</div>
+        <div class="g-desc">ไม่ Lock Sheet ไม่มี Password ปรับแต่งทุกส่วนได้ตามต้องการ</div>
+      </div>
+      <div class="g-item">
+        <div class="g-icon">🇹🇭</div>
+        <div class="g-title">คู่มือภาษาไทย</div>
+        <div class="g-desc">ทุก Template มาพร้อมคู่มือ PDF ภาษาไทย พร้อม Support ตอบได้เลย</div>
+      </div>
+      <div class="g-item">
+        <div class="g-icon">♾️</div>
+        <div class="g-title">อัปเดตฟรีตลอด</div>
+        <div class="g-desc">ซื้อครั้งเดียวรับทุกเวอร์ชันใหม่ฟรี ไม่มีค่าใช้จ่ายเพิ่มเติม</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sheet<span>Craft</span></div>
+  <div class="footer-note">© 2024 SheetCraft · ติดต่อ LINE: @084kzavl</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-kicker">สนใจ Template</div>
+    <div class="modal-title">สั่งซื้อผ่าน LINE OA</div>
+    <div class="modal-template-name" id="modalTemplateName">—</div>
+    <div class="modal-steps">
+      <div class="modal-step">
+        <div class="modal-step-num">1</div>
+        <div class="modal-step-text">กดปุ่มด้านล่างเพื่อแอด <strong>LINE OA</strong> หรือสแกน QR ในส่วน "ติดต่อสั่งซื้อ"</div>
+      </div>
+      <div class="modal-step">
+        <div class="modal-step-num">2</div>
+        <div class="modal-step-text">พิมพ์ชื่อ Template: <strong id="modalTplMsg">—</strong></div>
+      </div>
+      <div class="modal-step">
+        <div class="modal-step-num">3</div>
+        <div class="modal-step-text">ทีมงานจะส่งข้อมูลชำระเงินและ Link ภายใน 5 นาที</div>
+      </div>
+    </div>
+    <a href="https://line.me/R/ti/p/@084kzavl" target="_blank" class="modal-line-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      แอด LINE OA — @084kzavl
+    </a>
+  </div>
+</div>
+
+<script>
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Modal
+function openModal(name) {
+  document.getElementById('modalTemplateName').textContent = name;
+  document.getElementById('modalTplMsg').textContent = name;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+</script>
+</body>
+</html>
