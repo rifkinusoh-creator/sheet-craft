@@ -152,10 +152,17 @@ nav {
 .tpl-card {
   background: var(--white);
   padding: 2rem 2rem 1.75rem;
-  transition: background 0.2s;
-  cursor: default;
+  transition: background 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  position: relative;
 }
-.tpl-card:hover { background: #fafaf9; }
+.tpl-card:hover {
+  background: #fafaf9;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.tpl-card:hover .tpl-order-btn {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
 .tpl-thumb {
   width: 100%; aspect-ratio: 4/3;
   background: var(--bg);
@@ -323,63 +330,123 @@ footer {
 .footer-logo span { color: var(--accent); }
 .footer-note { font-size: 0.75rem; color: var(--mid); }
 
-/* ─── MODAL ─── */
-.modal-overlay {
+/* ─── DETAIL PANEL ─── */
+.overlay {
   position: fixed; inset: 0; z-index: 200;
-  background: rgba(28,25,23,0.5);
-  backdrop-filter: blur(4px);
-  display: flex; align-items: center; justify-content: center;
+  background: rgba(28,25,23,0.45);
+  backdrop-filter: blur(6px);
   opacity: 0; pointer-events: none;
-  transition: opacity 0.25s;
+  transition: opacity 0.3s;
 }
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--white); width: min(480px, 92vw);
-  padding: 2.5rem; position: relative;
-  transform: translateY(16px);
-  transition: transform 0.25s;
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.detail-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 201;
+  width: min(560px, 100vw);
+  background: var(--white);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
 }
-.modal-overlay.open .modal { transform: translateY(0); }
-.modal-close {
-  position: absolute; top: 1.25rem; right: 1.25rem;
-  background: none; border: none; font-size: 1.2rem;
-  color: var(--mid); cursor: pointer;
+.detail-panel.open { transform: translateX(0); }
+
+.dp-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--light);
+  flex-shrink: 0;
 }
-.modal-kicker {
-  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 0.5rem;
+.dp-back {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Kanit', sans-serif; font-size: 0.8rem;
+  color: var(--mid); letter-spacing: 0.06em;
+  transition: color 0.2s;
 }
-.modal-title {
+.dp-back:hover { color: var(--ink); }
+.dp-logo { font-family: 'Kanit', sans-serif; font-size: 1rem; font-weight: 300; color: var(--mid); }
+.dp-logo span { color: var(--accent); }
+
+.dp-body { flex: 1; overflow-y: auto; padding: 2rem 1.75rem; }
+
+.dp-preview {
+  width: 100%; aspect-ratio: 16/9;
+  background: var(--bg); border: 1px solid var(--light);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.75rem; overflow: hidden;
+}
+.dp-preview-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.6rem; width: 100%; height: 100%;
+}
+.dp-preview-placeholder svg { width: 36px; height: 36px; opacity: 0.2; }
+.dp-preview-placeholder span { font-size: 0.72rem; color: var(--mid); opacity: 0.5; letter-spacing: 0.08em; text-align: center; line-height: 1.6; }
+
+.dp-tag {
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.35rem;
+}
+.dp-name {
   font-family: 'Kanit', sans-serif;
-  font-size: 1.6rem; font-weight: 400; margin-bottom: 0.4rem;
+  font-size: 1.6rem; font-weight: 400; line-height: 1.2;
+  margin-bottom: 0.6rem;
 }
-.modal-template-name {
-  font-size: 1rem; color: var(--mid); margin-bottom: 1.5rem;
-  padding-bottom: 1.5rem; border-bottom: 1px solid var(--light);
+.dp-desc {
+  font-size: 0.88rem; color: var(--mid); line-height: 1.8;
+  margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--light);
 }
-.modal-steps { margin-bottom: 1.75rem; }
-.modal-step {
-  display: flex; gap: 1rem; align-items: flex-start;
-  margin-bottom: 1rem;
+
+.dp-section-title {
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 0.85rem; font-weight: 400;
 }
-.modal-step-num {
-  width: 24px; height: 24px; border-radius: 50%;
+.dp-features { list-style: none; margin-bottom: 1.75rem; }
+.dp-feature {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.65rem 0; border-bottom: 1px solid var(--light);
+  font-size: 0.85rem; line-height: 1.6;
+}
+.dp-feature:last-child { border-bottom: none; }
+.dp-check {
+  width: 18px; height: 18px; border-radius: 50%;
   background: var(--accent-pale); color: var(--accent);
-  font-size: 0.72rem; font-weight: 500;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; flex-shrink: 0; margin-top: 2px; font-weight: 500;
 }
-.modal-step-text { font-size: 0.83rem; color: var(--mid); line-height: 1.6; padding-top: 2px; }
-.modal-step-text strong { color: var(--ink); font-weight: 500; }
-.modal-line-btn {
-  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
-  background: var(--line-green); color: #fff;
-  border: none; padding: 1rem;
-  font-family: 'Kanit', sans-serif; font-size: 0.85rem;
-  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-  cursor: pointer; text-decoration: none; width: 100%;
-  transition: opacity 0.2s;
+
+.dp-includes {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.5rem; margin-bottom: 1.75rem;
 }
-.modal-line-btn:hover { opacity: 0.88; }
+.dp-include {
+  background: var(--bg); padding: 0.8rem 1rem;
+  font-size: 0.78rem; color: var(--mid); line-height: 1.5;
+  border-left: 2px solid var(--accent-pale);
+}
+.dp-include strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 0.15rem; }
+
+.dp-footer {
+  flex-shrink: 0; padding: 1.25rem 1.75rem;
+  border-top: 1px solid var(--light); background: var(--white);
+  display: flex; align-items: center; gap: 1rem;
+}
+.dp-price {
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.8rem; font-weight: 300; color: var(--ink); flex-shrink: 0;
+}
+.dp-price sup { font-size: 1rem; vertical-align: super; }
+.dp-line-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: var(--line-green); color: #fff; border: none;
+  padding: 0.9rem 1.2rem;
+  font-family: 'Kanit', sans-serif; font-size: 0.82rem;
+  font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; transition: opacity 0.2s;
+}
+.dp-line-btn:hover { opacity: 0.88; }
+.dp-line-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
 
 /* ─── REVEAL ─── */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -459,7 +526,7 @@ footer {
     <div class="tpl-grid reveal">
 
       <!-- 1 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('Budget Tracker Pro')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -493,12 +560,12 @@ footer {
             <div class="badge badge-hot" style="margin-bottom:4px">ยอดนิยม</div>
             <div class="tpl-price"><sup>฿</sup>290</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('Budget Tracker Pro')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('Budget Tracker Pro')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 2 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('HR Management Suite')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -524,12 +591,12 @@ footer {
             <div class="badge badge-new" style="margin-bottom:4px">ใหม่</div>
             <div class="tpl-price"><sup>฿</sup>490</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('HR Management Suite')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('HR Management Suite')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 3 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('Inventory Master')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -561,12 +628,12 @@ footer {
           <div>
             <div class="tpl-price"><sup>฿</sup>390</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('Inventory Master')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('Inventory Master')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 4 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('Project Planner Deluxe')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -592,12 +659,12 @@ footer {
             <div class="badge badge-hot" style="margin-bottom:4px">ยอดนิยม</div>
             <div class="tpl-price"><sup>฿</sup>590</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('Project Planner Deluxe')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('Project Planner Deluxe')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 5 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('Personal Finance Planner')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -622,12 +689,12 @@ footer {
           <div>
             <div class="tpl-price"><sup>฿</sup>199</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('Personal Finance Planner')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('Personal Finance Planner')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 6 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('Marketing ROI Tracker')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -659,12 +726,12 @@ footer {
             <div class="badge badge-new" style="margin-bottom:4px">ใหม่</div>
             <div class="tpl-price"><sup>฿</sup>450</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('Marketing ROI Tracker')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('Marketing ROI Tracker')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 7 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('CRM & Sales Pipeline')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -689,12 +756,12 @@ footer {
           <div>
             <div class="tpl-price"><sup>฿</sup>490</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('CRM & Sales Pipeline')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('CRM & Sales Pipeline')">สนใจ →</button>
         </div>
       </div>
 
       <!-- 8 -->
-      <div class="tpl-card">
+      <div class="tpl-card" onclick="openPanel('Invoice & Quotation')">
         <div class="tpl-thumb">
           <div class="mini-sheet-wrap">
             <div class="ms-toolbar">
@@ -720,7 +787,7 @@ footer {
             <div class="badge badge-hot" style="margin-bottom:4px">ยอดนิยม</div>
             <div class="tpl-price"><sup>฿</sup>350</div>
           </div>
-          <button class="tpl-order-btn" onclick="openModal('Invoice & Quotation')">สนใจ →</button>
+          <button class="tpl-order-btn" onclick="openPanel('Invoice & Quotation')">สนใจ →</button>
         </div>
       </div>
 
@@ -832,56 +899,244 @@ footer {
   <div class="footer-note">© 2024 SheetCraft · ติดต่อ LINE: @084kzavl</div>
 </footer>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModalDirect()">✕</button>
-    <div class="modal-kicker">สนใจ Template</div>
-    <div class="modal-title">สั่งซื้อผ่าน LINE OA</div>
-    <div class="modal-template-name" id="modalTemplateName">—</div>
-    <div class="modal-steps">
-      <div class="modal-step">
-        <div class="modal-step-num">1</div>
-        <div class="modal-step-text">กดปุ่มด้านล่างเพื่อแอด <strong>LINE OA</strong> หรือสแกน QR ในส่วน "ติดต่อสั่งซื้อ"</div>
-      </div>
-      <div class="modal-step">
-        <div class="modal-step-num">2</div>
-        <div class="modal-step-text">พิมพ์ชื่อ Template: <strong id="modalTplMsg">—</strong></div>
-      </div>
-      <div class="modal-step">
-        <div class="modal-step-num">3</div>
-        <div class="modal-step-text">ทีมงานจะส่งข้อมูลชำระเงินและ Link ภายใน 5 นาที</div>
+<!-- DETAIL PANEL -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+<div class="detail-panel" id="detailPanel">
+  <div class="dp-header">
+    <button class="dp-back" onclick="closePanel()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      กลับ
+    </button>
+    <div class="dp-logo">Sheet<span>Craft</span></div>
+  </div>
+
+  <div class="dp-body">
+    <!-- Preview -->
+    <div class="dp-preview" id="dpPreview">
+      <div class="dp-preview-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+        <span>ภาพตัวอย่าง Template<br><small style="opacity:0.6">เพิ่ม screenshot จริงได้ทีหลัง</small></span>
       </div>
     </div>
-    <a href="https://line.me/R/ti/p/@084kzavl" target="_blank" class="modal-line-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-      แอด LINE OA — @084kzavl
+
+    <!-- Info -->
+    <div class="dp-tag" id="dpTag">—</div>
+    <div class="dp-name" id="dpName">—</div>
+    <div class="dp-desc" id="dpDesc">—</div>
+
+    <!-- Features -->
+    <div class="dp-section-title">ฟีเจอร์เด่น</div>
+    <ul class="dp-features" id="dpFeatures"></ul>
+
+    <!-- Includes -->
+    <div class="dp-section-title" style="margin-top:1.5rem">สิ่งที่ได้รับเมื่อซื้อ</div>
+    <div class="dp-includes" id="dpIncludes"></div>
+
+    <!-- Note -->
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--bg);border-left:2px solid var(--accent);font-size:0.78rem;color:var(--mid);line-height:1.7">
+      ✉️ หลังชำระเงิน ทีมงานจะส่ง Link ให้ทาง LINE ภายใน 5 นาที
+    </div>
+  </div>
+
+  <div class="dp-footer">
+    <div class="dp-price" id="dpPrice">—</div>
+    <a id="dpLineBtn" href="https://line.me/R/ti/p/@084kzavl" target="_blank" class="dp-line-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      สั่งซื้อผ่าน LINE
     </a>
   </div>
 </div>
 
 <script>
-// Reveal
+// ── Template data ──────────────────────────────────────────
+const TEMPLATES = {
+  "Budget Tracker Pro": {
+    tag: "การเงิน",
+    desc: "ติดตามงบประมาณ รายรับ-รายจ่าย พร้อม Dashboard และกราฟอัตโนมัติ ช่วยให้เห็นภาพรวมการเงินได้ทันที",
+    price: "290",
+    features: [
+      "Dashboard สรุปการเงินรายเดือน พร้อมกราฟ",
+      "แยกหมวดหมู่รายรับ-รายจ่ายได้ไม่จำกัด",
+      "เปรียบเทียบงบประมาณ vs ยอดจริง",
+      "สูตรคำนวณอัตโนมัติทุกเซลล์",
+      "รองรับหลายบัญชีธนาคาร"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "HR Management Suite": {
+    tag: "HR",
+    desc: "จัดการพนักงาน เงินเดือน วันลา และการประเมินผลครบในไฟล์เดียว ลดงาน Admin ได้อย่างน้อย 50%",
+    price: "490",
+    features: [
+      "ฐานข้อมูลพนักงานครบถ้วน",
+      "คำนวณเงินเดือน ค่าล่วงเวลา อัตโนมัติ",
+      "ระบบติดตามวันลา วันหยุด",
+      "ฟอร์มประเมินผลประจำปี",
+      "รายงาน HR สรุปรายเดือน"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "Inventory Master": {
+    tag: "คลังสินค้า",
+    desc: "ระบบคลังสินค้าครบวงจร แจ้งเตือนสินค้าใกล้หมด คำนวณมูลค่าสต็อกและ COGS อัตโนมัติ",
+    price: "390",
+    features: [
+      "บันทึกสินค้าเข้า-ออก พร้อมประวัติ",
+      "แจ้งเตือนเมื่อสินค้าต่ำกว่า Minimum Stock",
+      "คำนวณมูลค่าสต็อกอัตโนมัติ",
+      "รายงานสินค้าขายดี/ขายน้อย",
+      "รองรับหลาย Warehouse"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "Project Planner Deluxe": {
+    tag: "Project Management",
+    desc: "บริหารโปรเจกต์ด้วย Gantt Chart, Task Tracker และ Team Workload พร้อมระบบติดตามความคืบหน้าแบบ Real-time",
+    price: "590",
+    features: [
+      "Gantt Chart ปรับได้ตามต้องการ",
+      "Task tracker รายบุคคล-รายทีม",
+      "ติดตาม % ความคืบหน้าอัตโนมัติ",
+      "แสดง Workload ของแต่ละคน",
+      "Dashboard สรุปสถานะโปรเจกต์"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "Personal Finance Planner": {
+    tag: "ส่วนตัว",
+    desc: "วางแผนการเงินส่วนตัว ตั้งเป้าหมายออมเงิน ติดตามค่าใช้จ่ายรายวัน และดูแนวโน้มการเงินระยะยาว",
+    price: "199",
+    features: [
+      "บันทึกรายรับ-รายจ่ายรายวัน",
+      "ตั้งเป้าหมายออมเงินและติดตามความคืบหน้า",
+      "กราฟแสดงแนวโน้มการใช้จ่าย",
+      "แยกหมวดหมู่ค่าใช้จ่าย",
+      "สรุปยอดรายเดือน-รายปี"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "Marketing ROI Tracker": {
+    tag: "Marketing",
+    desc: "วัดผล Digital Marketing ทุกช่องทางในที่เดียว เปรียบเทียบ ROI, CPA, ROAS คำนวณอัตโนมัติ",
+    price: "450",
+    features: [
+      "รวม Data ทุก Channel: FB, Google, IG, TikTok",
+      "คำนวณ ROI, CPA, ROAS อัตโนมัติ",
+      "เปรียบเทียบประสิทธิภาพแต่ละช่องทาง",
+      "กราฟแนวโน้ม Leads และยอดขาย",
+      "Export รายงานรายเดือนได้ทันที"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "CRM & Sales Pipeline": {
+    tag: "Sales",
+    desc: "ติดตาม Lead บริหาร Sales Pipeline ดู Revenue Forecast และ Follow-up reminder ในไฟล์เดียว",
+    price: "490",
+    features: [
+      "ฐานข้อมูลลูกค้าและ Leads ครบถ้วน",
+      "บริหาร Pipeline ตั้งแต่ Prospect ถึง Close",
+      "คำนวณ Forecast รายได้อัตโนมัติ",
+      "แจ้งเตือน Follow-up ตามวันที่กำหนด",
+      "Dashboard Win Rate และ Conversion"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  },
+  "Invoice & Quotation": {
+    tag: "บัญชี",
+    desc: "ออกใบเสนอราคาและใบแจ้งหนี้ได้อย่างมืออาชีพ คำนวณ VAT 7% อัตโนมัติ พร้อมพิมพ์หรือ Export PDF",
+    price: "350",
+    features: [
+      "Template ใบเสนอราคา / Invoice สวยงาม",
+      "คำนวณ VAT 7% และ Withholding Tax อัตโนมัติ",
+      "ฐานข้อมูลสินค้า/บริการ เรียกใช้ซ้ำได้",
+      "ติดตามสถานะการชำระเงิน",
+      "รายงานยอดขายรายเดือน"
+    ],
+    includes: [
+      { label: "ไฟล์ Google Sheet", sub: "พร้อมใช้งาน" },
+      { label: "คู่มือ PDF", sub: "ภาษาไทย" },
+      { label: "อัปเดตฟรี", sub: "ตลอดชีพ" },
+      { label: "Support LINE", sub: "ตอบใน 24 ชม." }
+    ]
+  }
+};
+
+// ── Panel logic ──────────────────────────────────────────
+function openPanel(name) {
+  const data = TEMPLATES[name];
+  if (!data) return;
+
+  document.getElementById('dpTag').textContent = data.tag;
+  document.getElementById('dpName').textContent = name;
+  document.getElementById('dpDesc').textContent = data.desc;
+  document.getElementById('dpPrice').innerHTML = '<sup>฿</sup>' + data.price;
+
+  const featEl = document.getElementById('dpFeatures');
+  featEl.innerHTML = data.features.map(f =>
+    `<li class="dp-feature"><div class="dp-check">✓</div><span>${f}</span></li>`
+  ).join('');
+
+  const incEl = document.getElementById('dpIncludes');
+  incEl.innerHTML = data.includes.map(i =>
+    `<div class="dp-include"><strong>${i.label}</strong>${i.sub}</div>`
+  ).join('');
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('detailPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('detailPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+// ── Reveal ───────────────────────────────────────────────
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
 }, { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-// Modal
-function openModal(name) {
-  document.getElementById('modalTemplateName').textContent = name;
-  document.getElementById('modalTplMsg').textContent = name;
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeModalDirect() {
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function closeModal(e) {
-  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
 </script>
 </body>
 </html>
